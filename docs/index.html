@@ -1,20 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html class="no-js" lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="An independent educational demonstration of accessible web publishing for fictional community services.">
+    <meta name="description" content="Explore two fictional community services in this independent demonstration of accessible web publishing.">
     <title>Accessible Public Services Portal</title>
+    <link rel="stylesheet" href="vendor/GCWeb/css/theme.min.css">
     <link rel="stylesheet" href="assets/site.css">
+    <script defer src="vendor/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+    <script defer src="vendor/wet-boew/js/wet-boew.min.js"></script>
+    <script defer src="vendor/GCWeb/js/theme.min.js"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <div class="container">Community Services Demo</div>
+  <body class="portal-site">
+    <ul id="wb-tphp">
+      <li class="wb-slc"><a class="wb-sl" href="#wb-cont">Skip to main content</a></li>
+    </ul>
+    <header class="portal-header">
+      <div class="container portal-identity">
+        <p class="portal-name">Community Services Demo</p>
+        <a class="portal-language" href="fr/" lang="fr" hreflang="fr" rel="alternate">Français</a>
+      </div>
+      <nav class="portal-nav" aria-label="Main navigation">
+        <div class="container">
+          <ul>
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="#featured-services">Featured services</a></li>
+            <li><a href="#about-demo">About this demo</a></li>
+          </ul>
+        </div>
+      </nav>
     </header>
-    <main class="container" id="main-content" tabindex="-1">
-      <h1>Accessible Public Services Portal</h1>
-      <p class="disclaimer"><strong>Independent educational demonstration.</strong> The community services described in this project are fictional.</p>
+    <nav id="wb-bc" class="portal-location" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumb">
+          <li aria-current="page">Home</li>
+        </ol>
+      </div>
+    </nav>
+    <main class="container portal-main" id="wb-cont" tabindex="-1">
+      <div class="portal-intro">
+        <h1>Accessible Public Services Portal</h1>
+        <p>Explore community programs for learning digital skills and borrowing equipment.</p>
+        <p class="portal-disclaimer"><strong>Independent educational demonstration.</strong> The services on this site are fictional.</p>
+      </div>
+      <section id="featured-services" class="portal-featured" tabindex="-1">
+        <h2>Featured services</h2>
+        <div class="row portal-programs">
+          <div class="col-sm-6 portal-program-column">
+            <div class="portal-program">
+              <h3>Digital skills workshops</h3>
+              <p>Practise using everyday online tools in small beginner workshops.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 portal-program-column">
+            <div class="portal-program">
+              <h3>Community equipment lending</h3>
+              <p>Borrow basic tools and supplies for a repair or a neighbourhood project.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer id="about-demo" class="portal-footer" tabindex="-1">
+      <div class="container">
+        <h2>About this demo</h2>
+        <p>A portfolio project that uses the Web Experience Toolkit and adapts Canada.ca patterns to publish accessible web content.</p>
+      </div>
+    </footer>
   </body>
 </html>
