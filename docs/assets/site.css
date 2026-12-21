@@ -121,6 +121,10 @@
   background: var(--portal-tint);
 }
 
+.portal-disclaimer-label {
+  font-weight: 700;
+}
+
 .portal-featured {
   margin-block-start: clamp(2rem, 5vw, 4rem);
 }
@@ -189,6 +193,25 @@
 
 .portal-site .portal-main a {
   color: var(--portal-green);
+}
+
+.portal-figure {
+  margin-block: 1.75rem;
+}
+
+.portal-figure img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.portal-figure figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 1rem;
+}
+
+.portal-guide-figure {
+  max-inline-size: 34rem;
 }
 
 .portal-site :focus-visible {

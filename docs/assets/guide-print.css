@@ -1,0 +1,59 @@
+@page {
+  size: letter;
+  margin: 16mm 18mm;
+}
+
+.portal-guide > header,
+.portal-guide > nav,
+.portal-guide > footer,
+.portal-guide #wb-tphp {
+  display: none;
+}
+
+.portal-guide {
+  background: #fff;
+  color: #183231;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+.portal-guide .portal-main {
+  width: auto;
+  padding: 0;
+}
+
+.portal-guide .portal-intro h1 {
+  max-inline-size: none;
+  font-size: 26pt;
+  margin-block-end: 4mm;
+}
+
+.portal-guide .portal-intro > p:first-of-type {
+  font-size: inherit;
+}
+
+.portal-guide .portal-disclaimer {
+  margin-block-start: 4mm;
+  padding: 2mm 3mm;
+  font-size: 10pt;
+}
+
+.portal-guide .portal-content {
+  margin-block-start: 5mm;
+}
+
+.portal-guide h2 {
+  margin-block: 4mm 2mm;
+  font-size: 15pt;
+  break-after: avoid;
+}
+
+.portal-guide .portal-figure {
+  max-inline-size: 100mm;
+  margin-block: 5mm;
+  break-inside: avoid;
+}
+
+.portal-guide .portal-figure figcaption {
+  font-size: 9pt;
+}

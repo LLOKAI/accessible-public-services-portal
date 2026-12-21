@@ -17,3 +17,7 @@ Edit the HTML in `docs/` and preview it over HTTP with `npm.cmd run dev`. Use th
 ## Maintain the page shell
 
 Use the header, navigation, breadcrumbs and footer on `docs/programs.html` as the English page pattern. Set `aria-current="page"` only for the matching primary navigation item and for the last breadcrumb. For a nested page, make its stylesheet, script and navigation paths relative to its folder. Add a language switch when an equivalent translated page is available. [Canada.ca breadcrumb trail](https://design.canada.ca/common-design-patterns/breadcrumb-trail.html) · [Canada.ca language toggle](https://design.canada.ca/common-design-patterns/language-toggle.html)
+
+## Update the workshop checklist
+
+Edit the [HTML checklist](docs/workshop-guide.html) first. With the preview running, rerun `node scripts/export-workshop-guide.js` to update the downloadable PDF from that same HTML. Inspect the print layout and PDF tags before committing both versions together. Record any changed file sizes or document checks in the [multimedia report](MULTIMEDIA_OPTIMIZATION.md).
