@@ -9,6 +9,7 @@ test('published pages fit their viewport and internal links resolve', async ({ p
   for (const path of siteRoutes) {
     const response = await page.goto(path);
     expect(response.status(), path).toBe(200);
+    await page.waitForFunction(() => window.wb?.isReady);
     const { ids, links, overflows } = await page.evaluate(() => ({
       ids: [...document.querySelectorAll('[id]')].map(element => element.id),
       links: [...document.querySelectorAll('a[href]')].map(anchor => anchor.href),

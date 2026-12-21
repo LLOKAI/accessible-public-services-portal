@@ -22,6 +22,19 @@ const homePages = [
   },
 ];
 
+async function tabToLanguageSwitch(page, switchLink, javaScriptEnabled) {
+  if (javaScriptEnabled) {
+    await page.waitForFunction(() => window.wb?.isReady);
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#wb-tphp a[href="#wb-cont"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  if (await page.locator('#wb-tphp a[href*="wbdisable=true"]:focus').count()) {
+    await page.keyboard.press('Tab');
+  }
+  await expect(switchLink).toBeFocused();
+}
+
 for (const home of homePages) {
   test(`${home.language} skip link appears on Tab and moves focus to main`, async ({ page }) => {
     await page.goto(home.path);
@@ -110,9 +123,7 @@ for (const javaScriptEnabled of [true, false]) {
       const french = page.getByRole('link', { name: 'Français', exact: true });
       await expect(french).toHaveAttribute('lang', 'fr');
       await expect(french).toHaveAttribute('hreflang', 'fr');
-      await page.keyboard.press('Tab');
-      await page.keyboard.press('Tab');
-      await expect(french).toBeFocused();
+      await tabToLanguageSwitch(page, french, javaScriptEnabled);
       await page.keyboard.press('Enter');
 
       await expect(page).toHaveURL('/fr/');
@@ -122,9 +133,7 @@ for (const javaScriptEnabled of [true, false]) {
       const english = page.getByRole('link', { name: 'English', exact: true });
       await expect(english).toHaveAttribute('lang', 'en');
       await expect(english).toHaveAttribute('hreflang', 'en');
-      await page.keyboard.press('Tab');
-      await page.keyboard.press('Tab');
-      await expect(english).toBeFocused();
+      await tabToLanguageSwitch(page, english, javaScriptEnabled);
       await page.keyboard.press('Enter');
 
       await expect(page).toHaveURL('/');
