@@ -1,50 +1,44 @@
 # Accessible Public Services Portal
 
-An independent educational demonstration of accessible web publishing. The portal uses fictional community services to explore the Web Experience Toolkit (WET), the GCWeb theme and Canada.ca design patterns.
+An independent portfolio website for fictional community services. It demonstrates bilingual web publishing, accessible navigation, form validation and multimedia delivery using the Web Experience Toolkit (WET) and the GCWeb theme.
 
-The current demo has English and French home pages, program information, dated news articles, a workshop checklist in HTML and tagged PDF, and a local-only contact form. The interior pages are in English. See the [project requirements](PROJECT_REQUIREMENTS.md), [accessibility notes](ACCESSIBILITY.md) and [testing report](TESTING_REPORT.md) for scope and verified behaviour.
+[Live demo](https://llokai.github.io/accessible-public-services-portal/) · [Accessibility notes](ACCESSIBILITY.md) · [Testing report](TESTING_REPORT.md)
+
+## What you can explore
+
+- English and French home pages with keyboard-accessible skip and language links.
+- Program information and dated news articles, with a repeatable [publishing workflow](CONTENT_PUBLISHING_GUIDE.md).
+- A workshop checklist in HTML and tagged PDF, plus [measured image and PDF optimizations](MULTIMEDIA_OPTIMIZATION.md).
+- A WET-validated contact demo that checks fixed selections in the browser.
+- Bilingual analytics settings and an [opt-in GA4 integration](ANALYTICS.md). The public demo has analytics turned off.
 
 ## Run locally
 
-Use Node.js and npm. Run these commands from the project folder in Windows PowerShell.
+Install Node.js and npm, then run these commands from the project folder in Windows PowerShell.
 
 ```powershell
 npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [the local preview](http://127.0.0.1:4173/). The preview serves `docs/` over HTTP on your own computer. Press `Ctrl+C` in the terminal to stop it. In Bash or Command Prompt, use `npm` in place of `npm.cmd`.
+Open [the local preview](http://127.0.0.1:4173/). In Bash or Command Prompt, use `npm` in place of `npm.cmd`.
 
-On either home page, press `Tab` to reveal the skip link and press `Enter` to move focus to the main region. From a fresh load, press `Tab` until you reach **Français** or **English**, then press `Enter` to switch. WET may expose a Basic HTML link before the language switch. At a narrow viewport the main navigation wraps so the links stay visible.
-
-## How WET and Canada.ca fit together
-
-WET provides reusable front-end behaviour, including focus handling and form validation. GCWeb is the Canada.ca theme and reference implementation built on WET. The Canada.ca Design System documents when and how to apply patterns such as the breadcrumb trail and language toggle. [WET working examples](https://wet-boew.github.io/wet-boew/index-en.html) · [GCWeb implementation guide](https://wet-boew.github.io/GCWeb/docs/implementing-en.html) · [Canada.ca Specifications](https://design.canada.ca/specifications.html)
-
-## Walk through the bilingual template
-
-1. Compare [`docs/index.html`](docs/index.html) and [`docs/fr/index.html`](docs/fr/index.html) with the [GCWeb generic content page](https://wet-boew.github.io/GCWeb/templates/content-page/content-en.html). The portal takes the skip-link structure, breadcrumb and responsive grid from the reference and uses its own header, footer, colours and labels.
-2. Read the `<head>` in order. GCWeb's stylesheet loads before [`site.css`](docs/assets/site.css), so the portal can apply its own visual identity. The deferred scripts run in dependency order, starting with the bundled jQuery, followed by WET and then GCWeb. The exact versions and archive checksum are in the [vendor notes](docs/vendor/README.md).
-3. Follow the skip link from `#wb-tphp` to `#wb-cont`. The `<main>` has `tabindex="-1"` so it can receive focus when the link is activated without adding a stop to the ordinary Tab sequence.
-4. Compare the `lang` attribute and the translated page labels. `lang` on the switch link identifies the language of its label and `hreflang` identifies the destination language. WET uses the page language to choose its runtime language file. The nested French page uses `../` so scripts, styles and the English link resolve from the same site root. [Canada.ca language toggle](https://design.canada.ca/common-design-patterns/language-toggle.html)
-
-## Run the browser tests
-
-After installing npm dependencies, download the Playwright browser builds and run the matrix.
+## Run the tests
 
 ```powershell
 npx.cmd playwright install --only-shell chromium firefox webkit
 npm.cmd test
 ```
 
-Playwright starts a separate preview on port 4174. It runs the functional tests, axe scans and internal link checks on Chromium, Firefox and WebKit at 1,280 and 320 CSS pixels. Firefox uses a narrow desktop viewport. Chromium and WebKit include mobile and touch emulation at 320 pixels. Run `npm.cmd test -- --project=webkit-narrow` for one configuration, or `npm.cmd test -- tests/accessibility.spec.js` for the axe scans. [Playwright browsers](https://playwright.dev/docs/browsers) · [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
+Playwright starts a separate preview on port 4174. The suite uses Chromium, Firefox and WebKit at desktop and narrow widths to check navigation, content, media, form behaviour, analytics consent and internal links. It also runs axe-core accessibility scans. For one configuration, run `npm.cmd test -- --project=webkit-narrow`. [Playwright browser setup](https://playwright.dev/docs/browsers)
 
-## Explore Phase 3
+## Structure and publishing
 
-- **Publish content.** Follow the [content publishing guide](CONTENT_PUBLISHING_GUIDE.md) to update the program sections and publish a dated article with its listing entry. The HTML files live directly in `docs/`.
-- **Optimize media.** The [multimedia report](MULTIMEDIA_OPTIMIZATION.md) shows the resizes and encoders, measured bytes and tagged PDF verification. Edit `docs/workshop-guide.html` to update the guide, then export the PDF from the same HTML with the local preview running.
-- **Try WET validation.** Open the [contact demo](http://127.0.0.1:4173/contact.html) and press **Check selections** with the topic empty. WET focuses the summary and links back to the field. Choose a topic and check again with the program left blank. The status confirms local validation. The form uses fixed choices, prevents browser submission and keeps the selections out of storage. [WET form validation example](https://wet-boew.github.io/wet-boew/demos/formvalid/formvalid-en.html)
+| Path | Contents |
+| --- | --- |
+| `docs/` | Static HTML, styles, browser scripts, images and PDF. GitHub Pages serves this folder from `main`. |
+| `docs/vendor/` | [Pinned GCWeb and WET runtime](docs/vendor/README.md), with upstream license notices. |
+| `tests/` | Playwright functional tests, link checks and axe scans. |
+| `scripts/` | Workshop PDF export from the same HTML used on the site. |
 
-## Publishing
-
-The planned GitHub Pages source is `main` → `/docs`. Website files live in `docs/` so the local preview and the deployment can serve the same content. Use relative links so URLs also work under `/accessible-public-services-portal/` on GitHub Pages. Deployment is scheduled for Phase 5. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GCWeb provides the theme and layout on top of WET's front-end behaviours. The portal adapts patterns from the Canada.ca Design System and uses its own branding. For design decisions and acceptance checks, see the [project requirements](PROJECT_REQUIREMENTS.md). [GCWeb implementation guide](https://wet-boew.github.io/GCWeb/docs/implementing-en.html) · [Canada.ca Specifications](https://design.canada.ca/specifications.html)
