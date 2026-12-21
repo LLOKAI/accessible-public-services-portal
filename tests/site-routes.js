@@ -8,4 +8,6 @@ module.exports = [
   '/publications.html',
   '/workshop-guide.html',
   '/contact.html',
+  '/privacy.html',
+  '/fr/confidentialite.html',
 ];
