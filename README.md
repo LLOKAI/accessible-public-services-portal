@@ -6,7 +6,7 @@ Phase 1 provides an English starter page, a local preview and the [project requi
 
 ## Run locally
 
-Use Node.js and npm. From the project folder in Windows PowerShell, run:
+Use Node.js and npm. Run these commands from the project folder in Windows PowerShell.
 
 ```powershell
 npm.cmd ci
