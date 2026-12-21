@@ -164,6 +164,33 @@
   margin-block-start: 0;
 }
 
+.portal-content {
+  max-inline-size: 51rem;
+  margin-block-start: 2rem;
+}
+
+.portal-content caption {
+  color: var(--portal-ink);
+  font-weight: 700;
+}
+
+.portal-content table {
+  background: #fff;
+}
+
+.portal-news li {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--portal-line);
+}
+
+.portal-news h2 {
+  margin-block-start: 0;
+}
+
+.portal-site .portal-main a {
+  color: var(--portal-green);
+}
+
 .portal-site :focus-visible {
   outline: 0.1875rem solid var(--portal-ink);
   outline-offset: 0.125rem;

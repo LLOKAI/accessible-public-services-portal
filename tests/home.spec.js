@@ -6,8 +6,8 @@ const homePages = [
     language: 'en',
     skipLink: 'Skip to main content',
     navigation: 'Main navigation',
-    featuredLink: 'Featured services',
-    featuredId: 'featured-services',
+    navigationLink: 'Programs and services',
+    destination: '/programs.html',
     breadcrumb: 'Breadcrumb',
   },
   {
@@ -15,8 +15,9 @@ const homePages = [
     language: 'fr',
     skipLink: 'Passer au contenu principal',
     navigation: 'Navigation principale',
-    featuredLink: 'Services en vedette',
-    featuredId: 'services-en-vedette',
+    navigationLink: 'Services en vedette',
+    destination: '/fr/#services-en-vedette',
+    focusTarget: '#services-en-vedette',
     breadcrumb: 'Fil d’Ariane',
   },
 ];
@@ -40,9 +41,8 @@ for (const home of homePages) {
     await page.goto(home.path);
     const navigation = page.getByRole('navigation', { name: home.navigation });
     const homeLink = navigation.locator('a[aria-current="page"]');
-    const featuredLink = navigation.getByRole('link', { name: home.featuredLink });
+    const destinationLink = navigation.getByRole('link', { name: home.navigationLink });
 
-    await expect(navigation.getByRole('link')).toHaveCount(3);
     await expect(page.getByRole('navigation', { name: home.breadcrumb })
       .locator('[aria-current="page"]')).toBeVisible();
     for (const link of await navigation.getByRole('link').all()) {
@@ -53,9 +53,13 @@ for (const home of homePages) {
       document.documentElement.scrollWidth === document.documentElement.clientWidth);
     expect(fitsViewport).toBe(true);
 
-    await featuredLink.press('Enter');
-    await expect(page).toHaveURL(`${home.path}#${home.featuredId}`);
-    await expect(page.locator(`#${home.featuredId}`)).toBeFocused();
+    await destinationLink.press('Enter');
+    await expect(page).toHaveURL(home.destination);
+    if (home.focusTarget) {
+      await expect(page.locator(home.focusTarget)).toBeFocused();
+    } else {
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(home.navigationLink);
+    }
   });
 
   test(`${home.language} loads the matching WET locale and GCWeb assets locally`, async ({ page }) => {

@@ -1,0 +1,19 @@
+# Content publishing guide
+
+Edit the HTML in `docs/` and preview it over HTTP with `npm.cmd run dev`. Use the page in context at [the local preview](http://127.0.0.1:4173/). Write headings that describe the reader's task, put important information first, and make link text describe the destination. Keep the educational disclaimer near the page heading. [Canada.ca Content Style Guide](https://design.canada.ca/style-guide/)
+
+## Update a program
+
+1. Edit the program section in `docs/programs.html`. Keep its heading ID stable so home-page links and bookmarks still work.
+2. Update the summary on both home pages and review the French copy for equivalent meaning. English destinations on the French home page are labelled as such.
+3. Update the comparison table only for information that belongs in parallel rows. Keep its caption, column headers and row headers. Check at a narrow width and read the rows in source order.
+
+## Publish news
+
+1. Copy an existing article in `docs/news/` to a descriptive, hyphenated filename. Change the browser title, metadata description, `<h1>` and final breadcrumb to match the new article. Keep the parent breadcrumb linked to the news listing.
+2. Set `<time datetime="YYYY-MM-DD">` to the publication date with a readable date label. Use the same title and date in the listing and article. Add the listing entry in descending publication order.
+3. Open the listing, follow the article link and check that the parent breadcrumb returns to the listing. Review the page from its title through each heading and verify links, visible focus and the mobile layout. Commit the article and its listing entry together.
+
+## Maintain the page shell
+
+Use the header, navigation, breadcrumbs and footer on `docs/programs.html` as the English page pattern. Set `aria-current="page"` only for the matching primary navigation item and for the last breadcrumb. For a nested page, make its stylesheet, script and navigation paths relative to its folder. Add a language switch when an equivalent translated page is available. [Canada.ca breadcrumb trail](https://design.canada.ca/common-design-patterns/breadcrumb-trail.html) · [Canada.ca language toggle](https://design.canada.ca/common-design-patterns/language-toggle.html)
