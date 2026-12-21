@@ -89,6 +89,19 @@
   background: transparent;
 }
 
+.portal-location .breadcrumb > li + li::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.35em;
+  block-size: 0.35em;
+  margin-inline: 0.5em 0.75em;
+  padding: 0;
+  border-block-start: 1px solid var(--portal-ink);
+  border-inline-end: 1px solid var(--portal-ink);
+  transform: rotate(45deg);
+  vertical-align: 0.13em;
+}
+
 .portal-main {
   padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem);
 }
@@ -212,6 +225,28 @@
 
 .portal-guide-figure {
   max-inline-size: 34rem;
+}
+
+.portal-contact {
+  max-inline-size: 37rem;
+}
+
+.portal-contact select.form-control {
+  min-block-size: 2.75rem;
+}
+
+.portal-contact .btn-primary {
+  min-block-size: 2.75rem;
+  border-color: var(--portal-green);
+  color: #fff;
+  background: var(--portal-green);
+}
+
+.portal-form-result:not(:empty) {
+  margin-block-start: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 0.25rem solid var(--portal-green);
+  background: var(--portal-tint);
 }
 
 .portal-site :focus-visible {

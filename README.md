@@ -2,7 +2,7 @@
 
 An independent educational demonstration of accessible web publishing. The portal uses fictional community services to explore the Web Experience Toolkit (WET), the GCWeb theme and Canada.ca design patterns.
 
-The current demo has equivalent English and French home pages with working navigation, featured programs and a local preview. See the [project requirements](PROJECT_REQUIREMENTS.md) for the remaining pages and the [testing report](TESTING_REPORT.md) for verified behaviour.
+The current demo has English and French home pages, program information, dated news articles, a workshop checklist in HTML and tagged PDF, and a local-only contact form. The interior pages are in English. See the [project requirements](PROJECT_REQUIREMENTS.md) for upcoming work and the [testing report](TESTING_REPORT.md) for verified behaviour.
 
 ## Run locally
 
@@ -37,7 +37,13 @@ npx.cmd playwright install chromium --only-shell
 npm.cmd test
 ```
 
-Playwright starts a separate preview on port 4174 and checks both pages at desktop and narrow mobile sizes. [Playwright browser documentation](https://playwright.dev/docs/browsers)
+Playwright starts a separate preview on port 4174 and checks the home pages, publishing workflow, media and contact form at desktop and narrow mobile sizes. [Playwright browser documentation](https://playwright.dev/docs/browsers)
+
+## Explore Phase 3
+
+- **Publish content.** Follow the [content publishing guide](CONTENT_PUBLISHING_GUIDE.md) to update the program sections and publish a dated article with its listing entry. The HTML files live directly in `docs/`.
+- **Optimize media.** The [multimedia report](MULTIMEDIA_OPTIMIZATION.md) shows the resizes and encoders, measured bytes and tagged PDF verification. Edit `docs/workshop-guide.html` to update the guide, then export the PDF from the same HTML with the local preview running.
+- **Try WET validation.** Open the [contact demo](http://127.0.0.1:4173/contact.html) and press **Check selections** with the topic empty. WET focuses the summary and links back to the field. Choose a topic and check again with the program left blank. The status confirms local validation. The form uses fixed choices, prevents browser submission and keeps the selections out of storage. [WET form validation example](https://wet-boew.github.io/wet-boew/demos/formvalid/formvalid-en.html)
 
 ## Publishing
 

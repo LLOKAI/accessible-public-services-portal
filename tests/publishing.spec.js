@@ -13,14 +13,15 @@ test('featured programs link to their descriptions and comparison table', async 
 
 test('news metadata and article pages agree', async ({ page }) => {
   await page.goto('/news/');
-  const dates = await page.locator('main time').evaluateAll(times => times.map(time => time.dateTime));
-  expect(dates).toEqual(['2026-12-21', '2026-12-14']);
+  const articles = await page.locator('.portal-news > li').evaluateAll(entries => entries.map(entry => ({
+    title: entry.querySelector('h2 a').textContent.trim(),
+    date: entry.querySelector('time').dateTime,
+  })));
+  expect(articles.length).toBeGreaterThanOrEqual(2);
+  const dates = articles.map(article => article.date);
+  expect(dates).toEqual([...dates].sort().reverse());
 
-  const articles = [
-    ['New checklist for digital skills workshops', dates[0]],
-    ['Two community programs introduced', dates[1]],
-  ];
-  for (const [title, date] of articles) {
+  for (const { title, date } of articles) {
     await page.getByRole('link', { name: title }).click();
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
     await expect(page.locator('article time')).toHaveAttribute('datetime', date);

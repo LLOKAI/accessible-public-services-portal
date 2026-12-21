@@ -1,0 +1,84 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Try the validation for a fictional contact form using fixed choices.">
+    <title>Contact form demo | Community Services Demo</title>
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+    <link rel="stylesheet" href="vendor/GCWeb/css/theme.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script defer src="vendor/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+    <script defer src="vendor/wet-boew/js/wet-boew.min.js"></script>
+    <script defer src="vendor/GCWeb/js/theme.min.js"></script>
+    <script defer src="assets/contact.js"></script>
+  </head>
+  <body class="portal-site">
+    <ul id="wb-tphp">
+      <li class="wb-slc"><a class="wb-sl" href="#wb-cont">Skip to main content</a></li>
+    </ul>
+    <header class="portal-header">
+      <div class="container portal-identity">
+        <p class="portal-name">Community Services Demo</p>
+      </div>
+      <nav class="portal-nav" aria-label="Main navigation">
+        <div class="container">
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="programs.html">Programs and services</a></li>
+            <li><a href="news/">News</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="contact.html" aria-current="page">Contact demo</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <nav id="wb-bc" class="portal-location" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumb">
+          <li><a href="./">Home</a></li>
+          <li aria-current="page">Contact form demo</li>
+        </ol>
+      </div>
+    </nav>
+    <main class="container portal-main" id="wb-cont" tabindex="-1">
+      <div class="portal-intro">
+        <h1>Contact form demo</h1>
+        <p>Choose a practice topic and check your selections on this page.</p>
+        <p class="portal-disclaimer"><strong>Independent educational demonstration.</strong> The services on this site are fictional.</p>
+      </div>
+      <section class="portal-content portal-contact" aria-labelledby="practice-form">
+        <h2 id="practice-form">Practice form</h2>
+        <p id="form-availability">JavaScript and interactive form validation are needed to check your selections.</p>
+        <div id="contact-validation" class="wb-frmvld required-no-asterisk" data-wb-frmvld='{"hdLvl":"h3"}'>
+          <form id="contact-demo" method="post">
+            <div class="form-group">
+              <label class="required" for="topic"><span class="field-name">Topic</span> <strong class="required" aria-hidden="true">(required)</strong></label>
+              <select class="form-control" id="topic" name="topic" required>
+                <option value="">Choose a topic</option>
+                <option value="hours">Program hours</option>
+                <option value="preparation">What to bring</option>
+                <option value="accessibility">Accessibility information</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="program">Program (optional)</label>
+              <select class="form-control" id="program" name="program">
+                <option value="">Choose a program</option>
+                <option value="digital-skills">Digital skills workshops</option>
+                <option value="equipment-lending">Community equipment lending</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit" disabled>Check selections</button>
+            <p class="portal-form-result" id="contact-result" role="status" aria-atomic="true"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="portal-footer">
+      <div class="container">
+        <p>Community Services Demo</p>
+      </div>
+    </footer>
+  </body>
+</html>
