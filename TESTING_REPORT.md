@@ -32,3 +32,34 @@ On December 21, 2026, the full suite passed **26 Playwright checks** in the same
 GCWeb's decorative required-field asterisk entered the topic's accessible name. The form uses the theme's `required-no-asterisk` option and keeps the visible `(required)` label and native `required` attribute. WET rendered its summary on the first invalid attempt but left the required field's invalid state unset. The demo now adds `aria-invalid` for that attempt and clears it when the topic is corrected. The privacy test allows the expected `#topic` fragment from the error link and compares web storage contents before and after the form interaction.
 
 Cross-browser, axe-core, and screen reader checks remain pending. The tagged PDF inspection covers the checks listed in the multimedia report. PDF/UA validation remains pending.
+
+## Phase 4 cross-browser and accessibility review
+
+On December 21, 2026, Playwright 1.66.1 passed **150 tests** in 28 seconds on Windows. The desktop configuration used 1,280 × 800 CSS pixels. The narrow configuration used 320 × 800 CSS pixels. Chromium and WebKit used mobile and touch emulation at that width. Firefox used a narrow desktop viewport.
+
+| Playwright engine | Installed build | Desktop | Narrow |
+| --- | --- | ---: | ---: |
+| Chromium Headless Shell | 161.0.8219.4 | 25 passed | 25 passed |
+| Firefox | 162.0.1 | 25 passed | 25 passed |
+| WebKit | 27.2 | 25 passed | 25 passed |
+
+### Automated findings
+
+- The suite checked the bilingual keyboard flows, local WET assets, publishing, responsive images, PDF download and contact validation. The internal link crawl verified nine HTML pages and 32 distinct same-origin destinations, including fragments, across 19 request paths in each configuration. All nine pages fit the tested viewport widths. External links were outside the automated crawl.
+- axe-core 4.14.1 reported **zero violations in 66 scans**. Each configuration scanned nine pages plus the invalid and successful contact form states against the implemented WCAG 2.0–2.2 A and AA rules. Each scan attaches its results and incomplete items to the test run.
+- Four desktop scans requested a contrast review for the English and French home-page cards in Chromium and Firefox. axe could not establish the background colour for those nodes. After scrolling each card into view, its text sampling point resolved inside the card. The measured foreground/background pairs were dark teal `#184d48` on white at **9.57:1** and dark ink `#183231` on white at **13.64:1**. Both exceed the 4.5:1 AA minimum for normal text. [WCAG minimum contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+### Manual Chrome checks
+
+On installed Chrome **145.0.7632.162**, Tab exposed the first skip link and its visible outline. Enter moved focus to the main region and the next Tab reached the first program link. The language link opened the French home page with its translated heading and an English language link. On the contact page, keyboard activation focused the error summary. Following its link returned focus to Topic, and correcting the selection and checking again displayed the local confirmation.
+
+### Issues and fixes
+
+| Observation | Resolution and retest |
+| --- | --- |
+| The baseline passed 140 of 150 checks. Windows WebKit skipped plain links during Tab navigation in an isolated HTML fixture. Firefox exposed the WET Basic HTML link before the language toggle. | Added `tabindex="0"` to the portal skip and language links. The keyboard test checks for WET's Basic HTML stop when it appears and then continues to the language link. All 48 home-page checks passed after the change. |
+| Chrome's accessibility tree exposed decorative icon-font glyphs in the breadcrumb and the focused WET error panel. | Used a CSS border chevron for breadcrumbs and suppressed the error panel's decorative glyph while retaining the coloured border and text. Chromium snapshots showed the readable breadcrumb and error heading. The full matrix passed with regression assertions for both. |
+
+### Remaining coverage
+
+Manual checks in installed Edge and Firefox, browser zoom checks, and screen reader output remain unverified after desktop Computer Use was stopped. The tested WebKit was the Playwright build on Windows. Safari on macOS or iOS and physical mobile devices remain unverified. PDF/UA validation and screen reader reading of the PDF remain pending. Automated scans and the recorded manual checks provide scoped evidence for the WCAG 2.2 AA target.

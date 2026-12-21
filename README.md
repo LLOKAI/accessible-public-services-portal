@@ -2,7 +2,7 @@
 
 An independent educational demonstration of accessible web publishing. The portal uses fictional community services to explore the Web Experience Toolkit (WET), the GCWeb theme and Canada.ca design patterns.
 
-The current demo has English and French home pages, program information, dated news articles, a workshop checklist in HTML and tagged PDF, and a local-only contact form. The interior pages are in English. See the [project requirements](PROJECT_REQUIREMENTS.md) for upcoming work and the [testing report](TESTING_REPORT.md) for verified behaviour.
+The current demo has English and French home pages, program information, dated news articles, a workshop checklist in HTML and tagged PDF, and a local-only contact form. The interior pages are in English. See the [project requirements](PROJECT_REQUIREMENTS.md), [accessibility notes](ACCESSIBILITY.md) and [testing report](TESTING_REPORT.md) for scope and verified behaviour.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm.cmd run dev
 
 Open [the local preview](http://127.0.0.1:4173/). The preview serves `docs/` over HTTP on your own computer. Press `Ctrl+C` in the terminal to stop it. In Bash or Command Prompt, use `npm` in place of `npm.cmd`.
 
-On either home page, press `Tab` to reveal the skip link and press `Enter` to move focus to the main region. From a fresh page load, press `Tab` twice to reach **Français** or **English**, then press `Enter` to switch. At a narrow viewport the main navigation wraps, so all links stay visible.
+On either home page, press `Tab` to reveal the skip link and press `Enter` to move focus to the main region. From a fresh load, press `Tab` until you reach **Français** or **English**, then press `Enter` to switch. WET may expose a Basic HTML link before the language switch. At a narrow viewport the main navigation wraps so the links stay visible.
 
 ## How WET and Canada.ca fit together
 
@@ -30,14 +30,14 @@ WET provides reusable front-end behaviour, including focus handling and form val
 
 ## Run the browser tests
 
-After installing npm dependencies, install Playwright's Chromium headless shell once and run the tests.
+After installing npm dependencies, download the Playwright browser builds and run the matrix.
 
 ```powershell
-npx.cmd playwright install chromium --only-shell
+npx.cmd playwright install --only-shell chromium firefox webkit
 npm.cmd test
 ```
 
-Playwright starts a separate preview on port 4174 and checks the home pages, publishing workflow, media and contact form at desktop and narrow mobile sizes. [Playwright browser documentation](https://playwright.dev/docs/browsers)
+Playwright starts a separate preview on port 4174. It runs the functional tests, axe scans and internal link checks on Chromium, Firefox and WebKit at 1,280 and 320 CSS pixels. Firefox uses a narrow desktop viewport. Chromium and WebKit include mobile and touch emulation at 320 pixels. Run `npm.cmd test -- --project=webkit-narrow` for one configuration, or `npm.cmd test -- tests/accessibility.spec.js` for the axe scans. [Playwright browsers](https://playwright.dev/docs/browsers) · [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
 
 ## Explore Phase 3
 
