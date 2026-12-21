@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "http-server docs -a 127.0.0.1 -p 4173 -c-1"
+    "dev": "http-server docs -a 127.0.0.1 -p 4173 -c-1",
+    "test": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "http-server": "14.1.1"
   }
 }
