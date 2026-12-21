@@ -21,3 +21,7 @@ Use the header, navigation, breadcrumbs and footer on `docs/programs.html` as th
 ## Update the workshop checklist
 
 Edit the [HTML checklist](docs/workshop-guide.html) first. With the preview running, rerun `node scripts/export-workshop-guide.js` to update the downloadable PDF from that same HTML. Inspect the print layout and PDF tags before committing both versions together. Record any changed file sizes or document checks in the [multimedia report](MULTIMEDIA_OPTIMIZATION.md).
+
+## Publish to GitHub Pages
+
+The repository uses **Deploy from a branch** in GitHub Pages settings, with `main` and `/docs` selected. Commit the source changes, run `npm.cmd test`, and push to `main`. After the Pages build finishes, open the changed URL from the [live portal](https://llokai.github.io/accessible-public-services-portal/) and recheck its assets, links and keyboard flow. Paths in the HTML are relative to each page so assets resolve under the repository subpath. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

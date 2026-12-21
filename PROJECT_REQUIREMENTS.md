@@ -18,6 +18,7 @@ Build a small static portfolio site that demonstrates accessible web publishing 
 | Publications and multimedia | One informative responsive image with suitable alt text, one tagged PDF and an equivalent HTML version. Record dimensions, formats and actual byte counts before and after optimization. Inspect PDF structure, reading order, heading tags, and figure alt text after optimization. |
 | Contact demo | Associated labels, required and optional fixed choices, keyboard access, visible focus and an error summary with linked field errors from WET validation. Verify error and success flows, including with JavaScript disabled, keep responses out of URLs, storage and network requests. |
 | News listing and two articles | Descriptive article titles, human-readable dates in `<time datetime="…">`, links to individual articles and a repeatable publishing checklist. |
+| English and French analytics settings | Clear off-by-default status and translated consent controls for a configured stream. A visitor can change the choice and continue to use the portal with analytics off. |
 
 Apply the [Canada.ca Content Style Guide](https://design.canada.ca/style-guide/) to English copy and use the [breadcrumb trail](https://design.canada.ca/common-design-patterns/breadcrumb-trail.html) and [language toggle](https://design.canada.ca/common-design-patterns/language-toggle.html) patterns where they fit the independent site.
 

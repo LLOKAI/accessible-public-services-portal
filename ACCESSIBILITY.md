@@ -10,6 +10,7 @@ The portal targets WCAG 2.2 Level AA as an independent demonstration. The [testi
 | Language and structure | HTML declares the document language. The equivalent home pages link to each other with `lang` and `hreflang`, and English destinations on the French home page are labelled. Pages use one main heading, labelled navigation landmarks and a breadcrumb. The program table uses a caption and scoped row and column headers. |
 | Contact form | Native selects have explicit labels. WET puts an inline error next to the required topic and focuses a linked summary. JavaScript marks the first invalid attempt in the field's accessibility state and updates a status region after valid checks. The error panel keeps a text heading and visual border. The fixed selections stay local. |
 | Media | The publications image has descriptive alternative text and responsive sources. The workshop checklist is available as HTML and tagged PDF. The [multimedia report](MULTIMEDIA_OPTIMIZATION.md) documents the document structure, figure alternative text and rendered page checks. |
+| Analytics choice | Each page links to analytics settings in its language. On a configured site, a native button controls consent and a status region reports the current choice. Analytics are optional and the rest of the page remains available while the choice is off. [Analytics configuration](ANALYTICS.md) |
 
 ## Repeat the manual checks
 

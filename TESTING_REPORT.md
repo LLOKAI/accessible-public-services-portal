@@ -63,3 +63,17 @@ On installed Chrome **145.0.7632.162**, Tab exposed the first skip link and its 
 ### Remaining coverage
 
 Manual checks in installed Edge and Firefox, browser zoom checks, and screen reader output remain unverified after desktop Computer Use was stopped. The tested WebKit was the Playwright build on Windows. Safari on macOS or iOS and physical mobile devices remain unverified. PDF/UA validation and screen reader reading of the PDF remain pending. Automated scans and the recorded manual checks provide scoped evidence for the WCAG 2.2 AA target.
+
+## Release and production verification
+
+On December 21, 2026, the final local run passed **180 tests**, 30 in each of the same six engine and viewport configurations. axe-core 4.14.1 reported **zero violations across 78 scans**. The four home-page contrast reviews persisted and are covered by the measured ratios above. Every configuration resolved 38 distinct internal destinations across 23 request paths and checked reflow on all 11 HTML pages.
+
+### Analytics verification
+
+All 18 consent tests passed across the six configurations. They used a simulated Google tag and intercepted external requests. They exercised the unconfigured state, absence of requests before consent, shared English and French choices, the two allowlisted events, removal of query and fragment data, and withdrawal. They verified that withdrawal cleared the test portal cookie and preserved an unrelated cookie. The first run found that GCWeb buttons could request an external Google font when the consent controls appeared. The buttons now inherit the portal's system font, and the retest observed zero external requests before opt-in.
+
+The public site has an empty Measurement ID and no live data collection. Receiving and inspecting real GA4 events requires a dedicated stream. [Analytics configuration and verification steps](ANALYTICS.md)
+
+### Live HTTPS verification
+
+GitHub Pages finished publishing from `main` → `/docs` with HTTPS enforcement enabled. A Chromium smoke test against the repository subpath loaded all 11 pages and resolved all 38 same-origin destinations. It verified the document languages, the English-to-French switch, keyboard skip focus, the contact error and local confirmation, and the PDF signature and 105,221-byte response. The live analytics page showed **Analytics are off**. The run recorded zero external requests, page errors or HTTP resource errors. [Live portal](https://llokai.github.io/accessible-public-services-portal/)
