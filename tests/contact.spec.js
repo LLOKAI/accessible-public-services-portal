@@ -24,6 +24,7 @@ test('WET validates the required topic and returns focus to the field', async ({
   const errorSummary = page.locator('#errors-contact-demo');
   await expect(errorSummary).toBeFocused();
   await expect(errorSummary.getByRole('heading', { level: 3 })).toContainText(/error/i);
+  expect(await errorSummary.ariaSnapshot()).not.toMatch(/[\uE000-\uF8FF]/u);
   await expect(topic).toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('label[for="topic"] strong.error')).toContainText(/required/i);
   const fieldErrorLink = errorSummary.getByRole('link', { name: /topic/i });

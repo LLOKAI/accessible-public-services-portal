@@ -89,7 +89,7 @@
   background: transparent;
 }
 
-.portal-location .breadcrumb > li + li::before {
+#wb-bc .breadcrumb > li + li::before {
   content: "";
   display: inline-block;
   inline-size: 0.35em;
@@ -240,6 +240,14 @@
   border-color: var(--portal-green);
   color: #fff;
   background: var(--portal-green);
+}
+
+.portal-contact .alert-danger {
+  border-image: none;
+}
+
+.portal-contact .alert-danger::before {
+  content: none;
 }
 
 .portal-form-result:not(:empty) {

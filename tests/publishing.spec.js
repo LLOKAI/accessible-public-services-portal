@@ -25,7 +25,9 @@ test('news metadata and article pages agree', async ({ page }) => {
     await page.getByRole('link', { name: title }).click();
     await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
     await expect(page.locator('article time')).toHaveAttribute('datetime', date);
-    await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'News' }).click();
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+    expect(await breadcrumb.ariaSnapshot()).not.toMatch(/[\uE000-\uF8FF]/u);
+    await breadcrumb.getByRole('link', { name: 'News' }).click();
     await expect(page).toHaveURL('/news/');
   }
 });
