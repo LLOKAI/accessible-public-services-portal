@@ -77,3 +77,23 @@ The public site has an empty Measurement ID and no live data collection. Receivi
 ### Live HTTPS verification
 
 GitHub Pages finished publishing from `main` → `/docs` with HTTPS enforcement enabled. A Chromium smoke test against the repository subpath loaded all 11 pages and resolved all 38 same-origin destinations. It verified the document languages, the English-to-French switch, keyboard skip focus, the contact error and local confirmation, and the PDF signature and 105,221-byte response. The live analytics page showed **Analytics are off**. The run recorded zero external requests, page errors or HTTP resource errors. [Live portal](https://llokai.github.io/accessible-public-services-portal/)
+
+## Live GA4 connection
+
+On December 23, 2026, the public configuration was updated to stream `G-Q6SKBR5WWY` and verified on GitHub Pages. This supersedes the unconfigured deployment status recorded on December 21. Analytics remains off for each browser until its visitor opts in.
+
+The focused regression run, `npm.cmd test -- tests/analytics.spec.js`, passed **18 tests in 8.8 seconds**, across the existing six engine and viewport configurations. These tests used an intercepted Google loader. The full 180-test suite and axe scans were not repeated for the configuration and documentation change; their results above remain dated to the earlier release.
+
+A separate isolated Chromium session used the live HTTPS site and real Google endpoints. It visited analytics settings and publications with test query strings and fragments, opted in, activated the PDF link, withdrew consent, and repeated the publications visit and link activation.
+
+| Check | Observed result |
+| --- | --- |
+| Before consent | Zero Google requests during the initial two-second observation. |
+| Tag and destination | The loader for `G-Q6SKBR5WWY` returned HTTP 200. The collection requests used that same stream ID. |
+| Event delivery | Three `page_view` events and one `workshop_checklist_download` event received HTTP 204 from Google's collection endpoint. No other event names appeared in this isolated test. A download event measures link activation, not successful reading of the PDF. |
+| URL minimization | Observed event locations contained only the origin and path; test query strings and fragments were absent. The referrer field was empty. |
+| Withdrawal | The disable flag became true, and `apsp_ga` and `apsp_ga_Q6SKBR5WWY` were removed. Repeating navigation and the PDF interaction produced zero additional Google requests during the following 2.5-second observation. |
+| Installed Chrome | The live settings displayed off, allowed after opt-in, and off after withdrawal. The allowed choice persisted while visiting publications and returning. The PDF link was activated during the allowed state. This visit was additional to the isolated session's event counts. |
+| GA4 reporting | Realtime initially showed no data. After the installed Chrome visit, the matching property's overview displayed one active user, three `page_view` events, one `workshop_checklist_download`, one `first_visit`, one `session_start` and two `user_engagement` events. These are the observed report totals for that period and are not an exact reconciliation of the isolated test's counts. Both application event names were visible. |
+
+The stream's account-side Enhanced measurement, advertising, retention and redaction settings were not independently audited. Network observations cover the interactions and time windows above. Realtime receipt is verified; standard reports and long-term reporting were not checked. Google generated its own measurement events in addition to the two application event names. [Google collection verification](https://support.google.com/analytics/answer/10201247) · [Analytics guide](ANALYTICS.md)

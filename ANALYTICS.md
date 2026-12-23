@@ -22,4 +22,17 @@ The browser preference is scoped to the portal and configured stream ID. Withdra
 
 ## Test without an Analytics account
 
-Run `npm.cmd test -- tests/analytics.spec.js`. The tests intercept external requests and replace Google's loader with a stub. They verify the default off state, opt-in and withdrawal, the English and French controls, and the commands sent to the queue. Confirmation in Google Analytics requires connecting a real stream and repeating the live checks above.
+Run `npm.cmd test -- tests/analytics.spec.js`. The tests intercept external requests and replace Google's loader with a stub. They verify the default off state, opt-in and withdrawal, the English and French controls, and the commands sent to the queue. These tests do not confirm receipt in Google Analytics.
+
+## Live verification
+
+On December 23, 2026, all 18 consent tests passed across Chromium, Firefox and WebKit at desktop and narrow widths. A separate isolated Chromium session tested the deployed site with the real Google tag and stream:
+
+- Before opt-in, the browser recorded zero Google requests.
+- After opt-in, the Google tag loaded with HTTP 200. Three `page_view` events and one `workshop_checklist_download` event received HTTP 204 responses from Google's collection endpoint. The observed event locations excluded query strings and fragments, and the referrer was empty.
+- Withdrawal removed both portal analytics cookies and enabled the tag's disable flag. Revisiting publications and activating the PDF link produced zero additional Google requests during the observation period.
+- An installed Chrome visit also confirmed the visible off → allowed → off states, persistence while navigating to publications and back, and activation of the PDF link.
+
+GA4 Realtime initially showed no data. After the installed Chrome visit, the matching property's Realtime overview displayed one active user, three `page_view` events and one `workshop_checklist_download` event. It also showed Google's `first_visit`, `session_start` and `user_engagement` events. These are the report's observed counts for that period, rather than an exact reconciliation of the isolated test session. This confirms receipt in Realtime; standard reports and long-term reporting were not checked. Other reports may take 24–48 hours to populate. [Google collection verification](https://support.google.com/analytics/answer/10201247) · [Detailed results and limitations](TESTING_REPORT.md#live-ga4-connection)
+
+The account-side Enhanced measurement, advertising, retention and redaction settings described above have not been independently audited. Keep them within the intended scope before using the data for analysis. The test visits contribute measurement data to the property.
