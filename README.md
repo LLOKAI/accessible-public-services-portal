@@ -10,7 +10,7 @@ An independent portfolio website for fictional community services. It demonstrat
 - Program information and dated news articles, with a repeatable [publishing workflow](CONTENT_PUBLISHING_GUIDE.md).
 - A workshop checklist in HTML and tagged PDF, plus [measured image and PDF optimizations](MULTIMEDIA_OPTIMIZATION.md).
 - A WET-validated contact demo that checks fixed selections in the browser.
-- Bilingual analytics settings and an [opt-in GA4 integration](ANALYTICS.md). The public demo has analytics turned off.
+- Bilingual analytics settings and an [opt-in GA4 integration](ANALYTICS.md). Visitors choose whether to allow analytics, which starts off for each browser.
 
 ## Run locally
 

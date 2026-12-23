@@ -1,6 +1,6 @@
 # Analytics configuration
 
-The public deployment has analytics off. A configured Google Analytics 4 web stream opens the same opt-in controls in the English and French analytics settings pages. The portal uses basic consent mode and creates the Google tag script only after a visitor allows analytics. [Google consent mode guide](https://developers.google.com/tag-platform/security/guides/consent?consentmode=basic)
+The public deployment is connected to the dedicated Google Analytics 4 stream `G-Q6SKBR5WWY`. Analytics starts off for each browser. Visitors can allow it or withdraw their choice on the English and French analytics settings pages. The portal uses basic consent mode and creates the Google tag script only after a visitor allows analytics. [Google consent mode guide](https://developers.google.com/tag-platform/security/guides/consent?consentmode=basic)
 
 ## Connect a stream
 
